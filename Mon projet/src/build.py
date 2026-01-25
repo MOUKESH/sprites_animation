@@ -8,9 +8,10 @@ def build_project():
         for file in files:
             if files.endswith(".cpp"):sources.append(os.path.join(root,file))
             include_dirs=[
-                "-I",
-                "-Ithirdparty/SDL3/include",
-                "-Ithirdparty/imgui"
+                "-I../include",
+                "-I../libs/SDL3/include",
+                "-I../libs/imgui".
+                "-I../libs/imgui/backends"
             ] 
             if sys.platforme=="win32":libraries=["-lSDL3","-framework Cocoa"]
             elif sys.platform=="darwin":libraries=["-lSDL3","-framework Cocoa"]
