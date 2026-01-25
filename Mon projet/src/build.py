@@ -10,7 +10,7 @@ def build_project():
             include_dirs=[
                 "-I../include",
                 "-I../libs/SDL3/include",
-                "-I../libs/imgui".
+                "-I../libs/imgui",
                 "-I../libs/imgui/backends"
             ] 
             if sys.platforme=="win32":libraries=["-lSDL3","-framework Cocoa"]
