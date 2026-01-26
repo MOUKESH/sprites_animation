@@ -5,7 +5,8 @@
             "includePath": [
                 "${workspaceFolder}/include",
                 "${workspaceFolder}/libs/imgui",
-                "${workspaceFolder}/libs/imgui/backends"
+                "${workspaceFolder}/libs/imgui/backends",
+                "${workspaceFolder}/Mon projet/libs/imgui/backends"
             ],
             "defines": [
                 "_DEBUG",
