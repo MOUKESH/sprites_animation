@@ -15,9 +15,7 @@ def build_project():
         "-I../libs/imgui/backends"
     ] 
     if sys.platform=="win32":
-          libraries=["-lSDL3","-framework Cocoa"]
-    elif sys.platform=="darwin":
-          libraries=["-lSDL3","-framework Cocoa"]
+          libraries=["-lSDL3"]
     else:
           libraries=["-lSDL3","-ldl","-lpthread"]
     cmd=[
