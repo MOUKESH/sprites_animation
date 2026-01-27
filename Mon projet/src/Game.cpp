@@ -1,4 +1,5 @@
 #include "Game.h"
+#include<SDL3/SDL.h>
 #include<SDL3_image/SDL_image.h>
 
 Game::Game(){
@@ -11,9 +12,9 @@ Game::Game(){
     mSpriteSheet=SDL_CreateTextureFromSurface(mRenderer->GetRenderer(),surf);
     SDL_DestroySurface(surf);
     mTotalFrames=8;//depend du nombre d'image dans le spritesheet
-    int columnns=4;
-    int mFramesWidth=185;//largeur d'une case(en pixel)
-    int mFramesHeight=215;//hauteur d'une case(en pixel)
+    mColumns=4;
+    mFrameWidth=185;//largeur d'une case(en pixel)
+    mFrameHeight=215;//hauteur d'une case(en pixel)
     mCurrentFrame=0;
     mFrameSpeed=0.1f;
     mIsPaused=false;
@@ -23,18 +24,18 @@ Game::~Game(){
     mUI.CleanUp();
     SDL_DestroyTexture(mSpriteSheet);
     delete mRenderer;
-    SDL_DestroyWindow(mwindow);
+    SDL_DestroyWindow(mWindow);
     SDL_Quit();
 }
 //====Boucle principale======
-void Game::Run{
+void Game::Run(){
     Uint64 lastTime = SDL_GetTicks();
     while (mIsRunning){
         SDL_Event e;
         while (SDL_PollEvent(&e)){
             ImGui_ImplSDL3_ProcessEvent(&e);
             if (e.type==SDL_EVENT_QUIT){
-                mRunning=false;
+                mIsRunning=false;
             }
         }    
             Uint64 now=SDL_GetTicks();
@@ -57,17 +58,17 @@ void Game::Update(float dt){
 }
 void Game::Render(){
     mRenderer->Clear();
-    int column=mCurrentFrame%4;
-    int row =mCurrentFrames/4;
+    int mColumn=mCurrentFrame%mColumns;
+    int row =mCurrentFrame/mColumns;
     SDL_FRect src;
-    src.x=(float)(column*185);
-    src.y=(float)(row*215);
-    src.w=185;
-    src.h=215;
+    src.x=(float)(mColumns*mFrameWidth);
+    src.y=(float)(row*mFrameHeight);
+    src.w=(float)mFrameWidth;
+    src.h=(float)mFrameHeight;
     SDL_FRect dst={300,200,185,215};//zoomer au centre
     if(mSpriteSheet){
         mRenderer->DrawTexture(mSpriteSheet,src,dst);
     }
-    mUI.DrawControls(&FrameSpeed,&mIsPaused);
+    mUI.DrawControls(&mFrameSpeed,&mIsPaused);
     mRenderer->Present();
 }

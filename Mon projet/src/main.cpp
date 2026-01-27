@@ -1,7 +1,7 @@
 #include "Game.h"
 
 int main(int argc,char*argv[]){
-    Game.app;
+    Game app;
     app.Run();
     return 0;
 }

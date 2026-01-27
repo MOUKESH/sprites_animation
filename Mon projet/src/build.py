@@ -20,7 +20,7 @@ def build_project():
           libraries=["-lSDL3","-ldl","-lpthread"]
     cmd=[
         "clang++",
-        "-std-c++17",
+        "-std=c++17",
         "-Wall",
         "-g",
         *include_dirs,
