@@ -3,10 +3,11 @@
         {
             "name": "Win32",
             "includePath": [
-                "${workspaceFolder}/include",
-                "${workspaceFolder}/libs/imgui",
-                "${workspaceFolder}/libs/imgui/backends",
-                "${workspaceFolder}/Mon projet/libs/imgui/backends"
+                "${workspaceFolder}/Mon projet/include/**",
+                "${workspaceFolder}/Mon projet/src",
+                "${workspaceFolder}/Mon projet/libs/imgui/**",
+                "${workspaceFolder}/Mon projet/libs/imgui/backends",
+                "${workspaceFolder}/Mon projet/libs/SDL3/include"
             ],
             "defines": [
                 "_DEBUG",
